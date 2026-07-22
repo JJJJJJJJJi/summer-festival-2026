@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여름빛 축제 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --blue: #0066cc;
+    --blue-focus: #0071e3;
+    --blue-on-dark: #2997ff;
+    --ink: #1d1d1f;
+    --ink-80: #333333;
+    --ink-48: #7a7a7a;
+    --canvas: #ffffff;
+    --parchment: #f5f5f7;
+    --pearl: #fafafc;
+    --tile-dark: #1d1d1f;
+    --black: #000000;
+    --hairline: #e0e0e0;
+    --product-shadow: 3px 5px 30px rgba(0,0,0,.22);
+  }
+  body {
+    font-family: -apple-system, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--ink); line-height: 1.47;
+    background: var(--canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* 애니메이션 */
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* 메뉴 — global-nav */
+  header {
+    background: var(--black);
+    padding: 0 40px;
+    height: 44px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  header .logo { color: #fff; font-size: 14px; font-weight: 600; letter-spacing: -0.12px; }
+  header .logo span { margin-right: 6px; }
+  nav ul { list-style: none; display: flex; gap: 20px; }
+  nav a {
+    color: #fff; text-decoration: none; font-weight: 400; font-size: 12px;
+    letter-spacing: -0.12px; opacity: .92; transition: opacity .2s;
+  }
+  nav a:hover { opacity: 1; }
+
+  /* 큰 제목 배경 */
+  .hero-wrap { position: relative; }
+  .hero {
+    text-align: center;
+    padding: 110px 20px 90px;
+    background:
+      linear-gradient(180deg, rgba(29,29,31,.6) 0%, rgba(29,29,31,.5) 100%),
+      url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero h1 {
+    font-size: 56px; margin-bottom: 14px; font-weight: 600;
+    letter-spacing: -0.28px; line-height: 1.07;
+    text-shadow: 0 2px 16px rgba(0,0,0,.55);
+  }
+  .hero p { font-size: 24px; font-weight: 300; line-height: 1.5; opacity: .95; max-width: 640px; margin: 0 auto; }
+  .hero .date {
+    display: inline-block; margin-top: 18px;
+    font-size: 17px; font-weight: 400; color: #fff; opacity: .9;
+  }
+  .hero .cta {
+    display: inline-block; margin-top: 26px;
+    padding: 11px 30px; border-radius: 9999px;
+    font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+    background: var(--blue); color: #fff;
+    text-decoration: none; transition: background .2s, transform .2s;
+  }
+  .hero .cta:hover { background: var(--blue-focus); }
+  .hero .cta:active { transform: scale(.95); }
+
+  /* 배지 — pill chip */
+  .ribbon {
+    position: absolute; top: 20px; right: 20px; z-index: 5;
+    background: var(--blue); color: #fff;
+    padding: 8px 16px; border-radius: 9999px;
+    font-size: 14px; font-weight: 600; letter-spacing: -0.224px;
+    box-shadow: none;
+  }
+
+  /* 흐르는 배너 — thin announcement bar */
+  .ticker {
+    background: var(--black);
+    color: #f5f5f7; overflow: hidden; white-space: nowrap;
+    padding: 10px 0; font-weight: 400; font-size: 14px; letter-spacing: -0.224px;
+    width: 100%;
+  }
+  .ticker .track {
+    display: flex; width: max-content; white-space: nowrap;
+    animation: marquee 24s linear infinite;
+  }
+  .ticker .track .copy { display: flex; flex-shrink: 0; }
+  .ticker .track span { margin: 0 28px; flex-shrink: 0; }
+  .ticker .track .star { color: var(--ink-48); margin: 0 10px; }
+
+  /* 띠 아래 카드 영역 — parchment tile */
+  .lower {
+    background: var(--parchment);
+    padding-bottom: 10px;
+  }
+  .section-title {
+    text-align: center; color: var(--ink); font-size: 34px;
+    margin: 10px 20px 0; font-weight: 600; letter-spacing: -0.374px; line-height: 1.47;
+  }
+  .section-title .eyebrow {
+    display: block; font-size: 14px; font-weight: 600; color: var(--blue);
+    letter-spacing: -0.224px; margin-bottom: 8px;
+  }
+  .section-title .bar { display: none; }
+
+  /* 카운트다운 — typographic */
+  .countdown {
+    display: flex; justify-content: center; gap: 40px;
+    padding: 40px 20px 16px; flex-wrap: wrap;
+  }
+  .countdown .box {
+    background: transparent; text-align: center; padding: 0; min-width: 70px;
+  }
+  .countdown .num { font-size: 56px; font-weight: 600; color: var(--ink); line-height: 1.07; letter-spacing: -0.28px; }
+  .countdown .lbl { font-size: 14px; color: var(--ink-48); margin-top: 6px; font-weight: 400; letter-spacing: -0.224px; }
+
+  /* 카드 */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    background: transparent;
+    padding: 30px 20px 80px;
+    margin: 0 auto;
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  @media (max-width: 1068px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 48px; }
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+    header { padding: 0 18px; }
+    nav ul { gap: 14px; }
+    .countdown { gap: 24px; }
+    .countdown .num { font-size: 44px; }
+  }
+  .card {
+    background: var(--canvas); border-radius: 18px; overflow: hidden;
+    border: 1px solid var(--hairline);
+  }
+  .card .img {
+    height: 180px; background-size: cover; background-position: center;
+    box-shadow: var(--product-shadow);
+  }
+  .card .body { padding: 24px; }
+  .card h3 { font-size: 17px; margin-bottom: 8px; color: var(--ink); font-weight: 600; letter-spacing: -0.374px; }
+  .card p { color: var(--ink-48); font-size: 14px; line-height: 1.43; letter-spacing: -0.224px; }
+  .card .tag {
+    display: inline-block; margin-top: 16px;
+    color: var(--ink-48); font-size: 12px; font-weight: 400; letter-spacing: -0.12px;
+  }
+
+  /* 방명록 */
+  .guestbook {
+    background: var(--canvas);
+    padding: 64px 20px;
+  }
+  .guestbook .inner { max-width: 760px; margin: 0 auto; }
+  .guestbook .section-title { margin-top: 0; margin-bottom: 32px; }
+  .gb-form {
+    display: flex; flex-direction: column; gap: 12px;
+    background: var(--parchment); border: 1px solid var(--hairline);
+    border-radius: 18px; padding: 24px; margin-bottom: 32px;
+  }
+  .gb-form .row { display: flex; gap: 12px; }
+  .gb-form input, .gb-form textarea {
+    width: 100%; font-family: inherit; font-size: 17px; color: var(--ink);
+    border: 1px solid var(--hairline); border-radius: 11px; padding: 12px 16px;
+    background: var(--canvas); outline: none; transition: border-color .2s;
+    letter-spacing: -0.374px;
+  }
+  .gb-form input:focus, .gb-form textarea:focus { border-color: var(--blue-focus); }
+  .gb-form textarea { resize: vertical; min-height: 80px; }
+  .gb-form .name-input { flex: 0 0 200px; }
+  .gb-submit {
+    align-self: flex-start; cursor: pointer; border: none;
+    background: var(--blue); color: #fff; border-radius: 9999px;
+    padding: 11px 28px; font-size: 17px; font-weight: 400; letter-spacing: -0.374px;
+    transition: background .2s, transform .2s;
+  }
+  .gb-submit:hover { background: var(--blue-focus); }
+  .gb-submit:active { transform: scale(.95); }
+  .gb-submit:disabled { opacity: .5; cursor: default; }
+  .gb-list { display: flex; flex-direction: column; gap: 12px; }
+  .gb-item {
+    background: var(--canvas); border: 1px solid var(--hairline);
+    border-radius: 18px; padding: 20px 24px;
+  }
+  .gb-item .meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .gb-item .name { font-size: 17px; font-weight: 600; color: var(--ink); letter-spacing: -0.374px; }
+  .gb-item .time { font-size: 12px; color: var(--ink-48); letter-spacing: -0.12px; }
+  .gb-item .msg { font-size: 15px; color: var(--ink-80); line-height: 1.47; letter-spacing: -0.224px; word-break: break-word; }
+  .gb-empty { text-align: center; color: var(--ink-48); font-size: 14px; padding: 24px; }
+  .gb-error { color: var(--blue); font-size: 13px; margin-top: 4px; }
+  .gb-actions { margin-top: 10px; display: flex; gap: 14px; }
+  .gb-link { background: none; border: none; cursor: pointer; color: var(--blue); font-size: 13px; font-weight: 400; letter-spacing: -0.12px; padding: 0; font-family: inherit; }
+  .gb-link:hover { text-decoration: underline; }
+  .gb-inline { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .gb-inline input, .gb-inline textarea {
+    font-family: inherit; font-size: 15px; color: var(--ink); border: 1px solid var(--hairline);
+    border-radius: 8px; padding: 8px 12px; outline: none; width: 100%; box-sizing: border-box;
+  }
+  .gb-inline input:focus, .gb-inline textarea:focus { border-color: var(--blue-focus); }
+  .gb-inline textarea { resize: vertical; min-height: 56px; }
+  .gb-inline .gb-inline-actions { display: flex; gap: 12px; align-items: center; }
+  .gb-inline .gb-note { font-size: 12px; color: var(--ink-48); }
+
+  /* 푸터 — parchment, dense fine-print */
+  footer {
+    background: var(--parchment); color: var(--ink-80);
+    padding: 64px 20px 48px; text-align: center;
+  }
+  footer .social { margin-bottom: 24px; display: flex; justify-content: center; gap: 14px; }
+  footer .social a { display: inline-block; transition: opacity .2s; line-height: 0; opacity: .8; }
+  footer .social a:hover { opacity: 1; }
+  footer .social svg { display: block; }
+  footer .links { margin-bottom: 18px; }
+  footer a { color: var(--ink-80); margin: 0 12px; text-decoration: none; font-size: 12px; letter-spacing: -0.12px; transition: color .2s; }
+  footer a:hover { color: var(--blue); }
+  footer .copy { font-size: 12px; color: var(--ink-48); letter-spacing: -0.12px; }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo"><span>🎆</span>여름빛 축제</div>
+    <nav>
+      <ul>
+        <li><a href="#">홈</a></li>
+        <li><a href="#">프로그램</a></li>
+        <li><a href="#">라인업</a></li>
+        <li><a href="#">오시는 길</a></li>
+        <li><a href="#">티켓</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero-wrap">
+  <section class="hero">
+    <div class="ribbon">얼리버드 50%</div>
+    <h1>여름빛 축제 2026</h1>
+    <p>도시 전체가 하나되는 빛의 향연, 함께 만드는 특별한 추억</p>
+    <span class="date">2026.08.15 - 08.17 | 한강시민공원</span>
+    <br>
+    <a href="#" class="cta">예매하기</a>
+  </section>
+
+  <div class="ticker">
+    <div class="track">
+      <div class="copy">
+        <span class="star">★</span><span>라인업 1차 발표!</span>
+        <span class="star">★</span><span>얼리버드 티켓 50% 할인</span>
+        <span class="star">★</span><span>매일 밤 9시 불꽃쇼</span>
+        <span class="star">★</span><span>푸드트럭 50개 브랜드 참여</span>
+        <span class="star">★</span><span>라인업 1차 발표!</span>
+        <span class="star">★</span><span>얼리버드 티켓 50% 할인</span>
+        <span class="star">★</span><span>매일 밤 9시 불꽃쇼</span>
+        <span class="star">★</span><span>푸드트럭 50개 브랜드 참여</span>
+        <span class="star">★</span><span>라인업 1차 발표!</span>
+        <span class="star">★</span><span>얼리버드 티켓 50% 할인</span>
+        <span class="star">★</span><span>매일 밤 9시 불꽃쇼</span>
+        <span class="star">★</span><span>푸드트럭 50개 브랜드 참여</span>
+      </div>
+      <div class="copy">
+        <span class="star">★</span><span>라인업 1차 발표!</span>
+        <span class="star">★</span><span>얼리버드 티켓 50% 할인</span>
+        <span class="star">★</span><span>매일 밤 9시 불꽃쇼</span>
+        <span class="star">★</span><span>푸드트럭 50개 브랜드 참여</span>
+        <span class="star">★</span><span>라인업 1차 발표!</span>
+        <span class="star">★</span><span>얼리버드 티켓 50% 할인</span>
+        <span class="star">★</span><span>매일 밤 9시 불꽃쇼</span>
+        <span class="star">★</span><span>푸드트럭 50개 브랜드 참여</span>
+        <span class="star">★</span><span>라인업 1차 발표!</span>
+        <span class="star">★</span><span>얼리버드 티켓 50% 할인</span>
+        <span class="star">★</span><span>매일 밤 9시 불꽃쇼</span>
+        <span class="star">★</span><span>푸드트럭 50개 브랜드 참여</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lower">
+  <div class="countdown">
+    <div class="box"><div class="num">23</div><div class="lbl">일</div></div>
+    <div class="box"><div class="num">11</div><div class="lbl">시간</div></div>
+    <div class="box"><div class="num">45</div><div class="lbl">분</div></div>
+    <div class="box"><div class="num">08</div><div class="lbl">초</div></div>
+  </div>
+
+  <h2 class="section-title"><span class="eyebrow">PROGRAMS</span>주요 프로그램</h2>
+
+  <section class="cards">
+    <div class="card">
+      <div class="img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Fireworks_in_Rio_de_Janeiro_-_Copacabana_-_Brazil_-_2012.JPG/960px-Fireworks_in_Rio_de_Janeiro_-_Copacabana_-_Brazil_-_2012.JPG');"></div>
+      <div class="body">
+        <h3>야간 불꽃쇼</h3>
+        <p>매일 밤 9시, 한강 위를 수놓는 화려한 불꽃퍼포먼스. 놓칠 수 없는 하이라이트!</p>
+        <span class="tag">필수관람</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Live_rock_performance_featuring_intense_vocals_and_guitar_work_at_a_summer_music_festival_in_an_outdoor_venue.jpg/960px-Live_rock_performance_featuring_intense_vocals_and_guitar_work_at_a_summer_music_festival_in_an_outdoor_venue.jpg');"></div>
+      <div class="body">
+        <h3>음악 페스티벌</h3>
+        <p>인디부터 K-팝까지, 다양한 장르의 뮤지션이 펼치는 라이브 무대를 만나보세요.</p>
+        <span class="tag">라이브</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Watermelon_for_Refreshment.jpg/960px-Watermelon_for_Refreshment.jpg');"></div>
+      <div class="body">
+        <h3>푸드마켓</h3>
+        <p>전국 명물 먹거리와 수제 수공예품이 한자리에. 미각과 시각을 모두 즐기세요.</p>
+        <span class="tag">가족추천</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="img" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NSA_Souda_Bay_End_of_Summer_Beach_Party_%287420250%29.jpg/960px-NSA_Souda_Bay_End_of_Summer_Beach_Party_%287420250%29.jpg');"></div>
+      <div class="body">
+        <h3>비치 파티</h3>
+        <p>시원한 물보라와 함께 즐기는 해변 파티! DJ 라이브 세트와 워터 게임이 함께합니다.</p>
+        <span class="tag">핫플</span>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+
+  <section class="guestbook">
+    <div class="inner">
+      <h2 class="section-title"><span class="eyebrow">GUESTBOOK</span>방명록</h2>
+      <form class="gb-form" id="gb-form">
+        <div class="row">
+          <input class="name-input" type="text" id="gb-name" placeholder="이름" maxlength="30" required>
+          <input type="text" id="gb-msg" placeholder="방명록 메시지를 남겨보세요" maxlength="200" required>
+        </div>
+        <div class="row">
+          <input class="name-input" type="password" id="gb-pw" placeholder="비밀번호 (수정/삭제 시 필요)" maxlength="20" required>
+          <button class="gb-submit" type="submit" id="gb-submit">남기기</button>
+        </div>
+        <div class="gb-error" id="gb-error"></div>
+      </form>
+      <div class="gb-list" id="gb-list"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="social">
+      <a href="#" title="Instagram"><svg viewBox="0 0 24 24" width="30" height="30"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17" cy="7" r="1.3" fill="#fff"/></svg></a>
+      <a href="#" title="Facebook"><svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M15.5 12h-2.3v6h-2.4v-6H9.3v-2.2h1.5V8.4c0-1.8 1.1-2.9 2.8-2.9.8 0 1.6.1 1.6.1v1.8h-.9c-.9 0-1.1.5-1.1 1.1v1.3h2l-.3 2.2h-1.7z" fill="#fff"/></svg></a>
+      <a href="#" title="Naver"><svg viewBox="0 0 24 24" width="30" height="30"><rect width="24" height="24" rx="4" fill="#03C75A"/><path d="M16 7v10h-2.2l-3.6-5.3V17H8V7h2.2l3.6 5.3V7H16z" fill="#fff"/></svg></a>
+      <a href="#" title="Google"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M21.6 12.2c0-.6-.1-1.2-.2-1.8H12v3.5h5.4c-.2 1.2-.9 2.3-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 .9-3.4.9-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6C4.7 19.7 8.1 22 12 22z" fill="#34A853"/><path d="M6.4 13.9c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.5H3.1C2.4 8.9 2 10.4 2 12s.4 3.1 1.1 4.5l3.3-2.6z" fill="#FBBC05"/><path d="M12 6.1c1.5 0 2.8.5 3.8 1.5l2.8-2.8C16.9 3.2 14.7 2.2 12 2.2 8.1 2.2 4.7 4.5 3.1 7.5l3.3 2.6c.8-2.3 3-4 5.6-4z" fill="#EA4335"/></svg></a>
+      <a href="#" title="YouTube"><svg viewBox="0 0 24 24" width="30" height="30"><rect width="24" height="24" rx="5" fill="#FF0000"/><path d="M9.5 8l6 4-6 4V8z" fill="#fff"/></svg></a>
+    </div>
+    <div class="links">
+      <a href="#">이용약관</a>
+      <a href="#">개인정보처리방침</a>
+      <a href="#">공지사항</a>
+      <a href="#">문의하기</a>
+    </div>
+    <p class="copy">© 2026 여름빛 축제 조직위원회. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const target = new Date('2026-08-15T00:00:00');
+    const nums = document.querySelectorAll('.countdown .num');
+    function tick() {
+      let diff = Math.max(0, target - new Date());
+      const d = Math.floor(diff / 86400000); diff %= 86400000;
+      const h = Math.floor(diff / 3600000); diff %= 3600000;
+      const m = Math.floor(diff / 60000); diff %= 60000;
+      const s = Math.floor(diff / 1000);
+      const vals = [d, h, m, s];
+      nums.forEach((el, i) => el.textContent = String(vals[i]).padStart(2, '0'));
+    }
+    tick(); setInterval(tick, 1000);
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (async function () {
+      const SUPA_URL = 'https://imkdcxlzlokdducaguuj.supabase.co';
+      const SUPA_KEY = 'sb_publishable_FUI2Av24iduRKOo9w9aEJA_M1utqLYA';
+      const sb = window.supabase.createClient(SUPA_URL, SUPA_KEY);
+      const listEl = document.getElementById('gb-list');
+      const formEl = document.getElementById('gb-form');
+      const nameEl = document.getElementById('gb-name');
+      const msgEl = document.getElementById('gb-msg');
+      const pwEl = document.getElementById('gb-pw');
+      const submitEl = document.getElementById('gb-submit');
+      const errorEl = document.getElementById('gb-error');
+      const entries = {};
+
+      function fmtTime(iso) {
+        const d = new Date(iso);
+        return d.toLocaleString('ko-KR', { month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' });
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      async function loadGuestbook() {
+        const { data, error } = await sb
+          .from('guestbook')
+          .select('id,name,message,created_at')
+          .order('created_at', { ascending: false })
+          .limit(50);
+        if (error) {
+          listEl.innerHTML = '<div class="gb-empty">방명록을 불러오지 못했습니다.</div>';
+          return;
+        }
+        if (!data.length) {
+          listEl.innerHTML = '<div class="gb-empty">첫 방명록을 남겨보세요.</div>';
+          return;
+        }
+        entries._ = {};
+        data.forEach(r => { entries._[r.id] = r; });
+        listEl.innerHTML = data.map(r =>
+          '<div class="gb-item" data-id="' + r.id + '">' +
+            '<div class="meta"><span class="name">' + escapeHtml(r.name) + '</span>' +
+            '<span class="time">' + fmtTime(r.created_at) + '</span></div>' +
+            '<div class="msg">' + escapeHtml(r.message) + '</div>' +
+            '<div class="gb-actions">' +
+              '<button class="gb-link" data-act="edit">수정</button>' +
+              '<button class="gb-link" data-act="del">삭제</button>' +
+            '</div>' +
+          '</div>'
+        ).join('');
+      }
+
+      function renderItemEdit(item, r) {
+        item.innerHTML =
+          '<div class="gb-inline">' +
+            '<input type="text" class="e-name" value="' + escapeHtml(r.name) + '" maxlength="30">' +
+            '<textarea class="e-msg" maxlength="200">' + escapeHtml(r.message) + '</textarea>' +
+            '<input type="password" class="e-pw" placeholder="비밀번호" maxlength="20">' +
+            '<div class="gb-inline-actions">' +
+              '<button class="gb-link" data-act="save">저장</button>' +
+              '<button class="gb-link" data-act="cancel">취소</button>' +
+              '<span class="gb-note">비밀번호가 일치해야 수정됩니다</span>' +
+            '</div>' +
+          '</div>';
+      }
+      function renderItemDel(item) {
+        item.innerHTML =
+          '<div class="gb-inline">' +
+            '<input type="password" class="e-pw" placeholder="비밀번호 입력" maxlength="20">' +
+            '<div class="gb-inline-actions">' +
+              '<button class="gb-link" data-act="confirm-del">삭제 확인</button>' +
+              '<button class="gb-link" data-act="cancel">취소</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      listEl.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.gb-link');
+        if (!btn) return;
+        const item = btn.closest('.gb-item');
+        const id = item.dataset.id;
+        const act = btn.dataset.act;
+        const r = entries._ && entries._[id];
+
+        if (act === 'edit') { renderItemEdit(item, r); return; }
+        if (act === 'del') { renderItemDel(item); return; }
+        if (act === 'cancel') { await loadGuestbook(); return; }
+
+        if (act === 'save') {
+          const name = item.querySelector('.e-name').value.trim();
+          const message = item.querySelector('.e-msg').value.trim();
+          const password = item.querySelector('.e-pw').value;
+          if (!name || !message || !password) return;
+          btn.disabled = true;
+          const { data } = await sb.rpc('update_guestbook', { p_id: id, p_name: name, p_message: message, p_password: password });
+          if (data === true) { await loadGuestbook(); }
+          else { btn.disabled = false; alert('비밀번호가 일치하지 않습니다.'); }
+          return;
+        }
+        if (act === 'confirm-del') {
+          const password = item.querySelector('.e-pw').value;
+          if (!password) return;
+          btn.disabled = true;
+          const { data } = await sb.rpc('delete_guestbook', { p_id: id, p_password: password });
+          if (data === true) { await loadGuestbook(); }
+          else { btn.disabled = false; alert('비밀번호가 일치하지 않습니다.'); }
+          return;
+        }
+      });
+
+      formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errorEl.textContent = '';
+        const name = nameEl.value.trim();
+        const message = msgEl.value.trim();
+        const password = pwEl.value;
+        if (!name || !message || !password) return;
+        submitEl.disabled = true; submitEl.textContent = '등록 중...';
+        const { error } = await sb.from('guestbook').insert({ name, message, password }).select('id,name,message,created_at');
+        submitEl.disabled = false; submitEl.textContent = '남기기';
+        if (error) {
+          errorEl.textContent = '등록에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+          return;
+        }
+        nameEl.value = ''; msgEl.value = ''; pwEl.value = '';
+        await loadGuestbook();
+      });
+
+      loadGuestbook();
+    })();
+  </script>
+
+</body>
+</html>
